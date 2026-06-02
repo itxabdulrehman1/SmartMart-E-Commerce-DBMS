@@ -1,0 +1,168 @@
+/* ============================================================================
+   PROJECT: SmartMart Frontend
+   FILE: client/src/index.css
+   DESCRIPTION: Global CSS Variables, Themes, Typography, and Reset Rules
+   ============================================================================ */
+
+/* Import Bootstrap Base Styles */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+:root {
+  /* Typography */
+  --font-primary: 'Inter', sans-serif;
+
+  /* Premium Color Palette (HSL Tailored to user's #F0EDE5 and #004643) */
+  --color-primary: 44, 21%, 92%;      /* Soft Cream #F0EDE5 */
+  --color-secondary: 44, 15%, 85%;    /* Slightly Darker Cream for gradient */
+  --color-success: 145, 63%, 42%;     /* Emerald Green */
+  --color-warning: 35, 92%, 50%;       /* Warm Amber Orange */
+  --color-danger: 354, 70%, 53%;      /* Coral Red */
+  
+  /* Neutral Dark Theme Scale (Tailored to user's #004643 Deep Teal) */
+  --bg-dark-900: 177, 100%, 14%;      /* Root BG #004643 */
+  --bg-dark-800: 177, 100%, 9%;       /* Card BG #002e2b (darker teal for high contrast) */
+  --bg-dark-700: 177, 50%, 20%;       /* Border/Hover #105652 */
+  --text-primary: 44, 21%, 92%;       /* Soft Cream #F0EDE5 */
+  --text-muted: 177, 20%, 75%;        /* Soft Teal Slate */
+
+  /* Gradient Syntaxes */
+  --gradient-premium: linear-gradient(135deg, hsl(var(--color-primary)) 0%, hsl(var(--color-secondary)) 100%);
+  --gradient-dark: linear-gradient(180deg, hsl(var(--bg-dark-900)) 0%, hsl(var(--bg-dark-800)) 100%);
+  
+  /* Shadows and Borders */
+  --shadow-premium: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  --border-radius-lg: 16px;
+  --border-radius-md: 10px;
+}
+
+/* Global Reset & Base Layout */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: #004643 !important; /* Deep Teal #004643 */
+  color: hsl(var(--text-primary)) !important;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar for Sleek Visuals */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--bg-dark-900));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--bg-dark-700));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--color-primary));
+}
+
+/* Core Glassmorphism Card Style overrides */
+.card-glass {
+  background: rgba(0, 46, 43, 0.8) !important; /* Rich Dark Teal Card */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(240, 237, 229, 0.08) !important; /* Light cream border tint */
+  box-shadow: var(--shadow-premium);
+  border-radius: var(--border-radius-lg);
+  color: hsl(var(--text-primary));
+  transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1), border-color 0.3s ease;
+}
+
+.card-glass:hover {
+  transform: translateY(-4px);
+  border-color: rgba(240, 237, 229, 0.18) !important;
+}
+
+/* Standard Premium Buttons styling */
+.btn-premium {
+  background: var(--gradient-premium) !important;
+  border: none !important;
+  color: #004643 !important; /* Dark teal text for maximum contrast on cream buttons */
+  font-weight: 600 !important;
+  padding: 0.6rem 1.5rem;
+  border-radius: var(--border-radius-md);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-premium:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  opacity: 0.95;
+}
+
+.btn-premium-outline {
+  background: transparent !important;
+  border: 1.5px solid hsl(var(--color-primary)) !important;
+  color: hsl(var(--text-primary)) !important;
+  font-weight: 500;
+  padding: 0.6rem 1.5rem;
+  border-radius: var(--border-radius-md);
+  transition: all 0.3s ease;
+}
+
+.btn-premium-outline:hover {
+  background: var(--gradient-premium) !important;
+  border-color: transparent !important;
+  color: #004643 !important; /* Dark teal text on hover */
+}
+
+/* Override standard bootstrap inputs for a sleek dark aesthetic */
+.form-control-dark {
+  background-color: rgba(0, 30, 28, 0.8) !important; /* Deep Teal-Black input background */
+  border: 1px solid rgba(240, 237, 229, 0.08) !important; /* Soft cream border tint */
+  color: white !important;
+  border-radius: var(--border-radius-md) !important;
+  padding: 0.75rem 1rem !important;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.form-control-dark:focus {
+  border-color: hsl(var(--color-primary)) !important;
+  box-shadow: 0 0 0 3px rgba(240, 237, 229, 0.25) !important;
+  outline: none;
+  background-color: rgba(0, 20, 18, 0.95) !important;
+}
+
+.form-control-dark::placeholder {
+  color: hsl(var(--text-muted)) !important;
+  opacity: 0.6;
+}
+
+/* Table overrides for dark mode */
+.table-dark-custom {
+  color: hsl(var(--text-primary)) !important;
+}
+.table-dark-custom th {
+  background-color: rgba(20, 22, 32, 0.9) !important;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.05) !important;
+  color: hsl(var(--text-muted)) !important;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+}
+.table-dark-custom td {
+  background-color: rgba(20, 22, 32, 0.4) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
+  padding: 1rem !important;
+}
+.table-dark-custom tr:hover td {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* Section Header styling */
+.text-gradient {
+  background: var(--gradient-premium);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

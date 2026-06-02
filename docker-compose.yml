@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  # 1. SQL Server Database Service
+  db:
+    build:
+      context: .
+      dockerfile: db/Dockerfile
+    container_name: smartmart-db
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=SmartMartPassword123!
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql-data:/var/opt/mssql
+    healthcheck:
+      test: [
+        "CMD-SHELL", 
+        "if [ -f /opt/mssql-tools/bin/sqlcmd ]; then /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P 'SmartMartPassword123!' -Q 'SELECT 1' -C; else /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'SmartMartPassword123!' -Q 'SELECT 1' -C; fi"
+      ]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 15s
+
+  # 2. Node.js Express API Backend Service
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: smartmart-api
+    environment:
+      - PORT=5000
+      - NODE_ENV=development
+      - DB_USER=smartmart_user
+      - DB_PASSWORD=SmartMartPassword123!
+      - DB_SERVER=db
+      - DB_DATABASE=SmartMart
+      - DB_PORT=1433
+      - DB_ENCRYPT=false
+      - JWT_SECRET=your_super_secret_jwt_signkey_at_least_32_characters
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # 3. React Vite Frontend Client Service
+  web:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: smartmart-web
+    environment:
+      - BACKEND_URL=http://api:5000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  mssql-data:
+    driver: local

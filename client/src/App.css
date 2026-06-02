@@ -1,0 +1,136 @@
+/* ============================================================================
+   PROJECT: SmartMart Frontend
+   FILE: client/src/App.css
+   DESCRIPTION: Component-specific overrides, sidebar drawer, and keyframes
+   ============================================================================ */
+
+/* Navigation Header styling */
+.navbar-custom {
+    background: rgba(0, 46, 43, 0.95); /* Deep Teal background */
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(240, 237, 229, 0.08); /* Cream border tint */
+}
+
+.nav-link-custom {
+    color: hsl(var(--text-muted)) !important;
+    font-weight: 500;
+    transition: color 0.25s ease;
+    padding: 0.5rem 1rem;
+}
+
+.nav-link-custom:hover, 
+.nav-link-custom.active {
+    color: hsl(var(--text-primary)) !important;
+}
+
+/* Sidebar administration panel layout drawer */
+.sidebar-wrapper {
+    background: hsl(var(--bg-dark-900));
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    min-width: 250px;
+    max-width: 250px;
+    min-height: calc(100vh - 56px);
+    transition: all 0.3s ease;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1.25rem;
+    color: hsl(var(--text-muted));
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.25s ease;
+    border-left: 3px solid transparent;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: rgba(255, 255, 255, 0.02);
+    color: hsl(var(--text-primary));
+    border-left-color: hsl(var(--color-primary));
+}
+
+/* Badge indicators */
+.badge-premium {
+    background: var(--gradient-premium);
+    padding: 0.35em 0.65em;
+    font-size: 0.75em;
+    font-weight: 600;
+    border-radius: 6px;
+    color: #004643 !important; /* Dark teal text for readability on cream badge */
+}
+
+.badge-low-stock {
+    background-color: rgba(250, 160, 40, 0.15) !important;
+    color: #ffa028 !important;
+    border: 1px solid rgba(250, 160, 40, 0.25);
+    padding: 0.35em 0.65em;
+    font-size: 0.75em;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+.badge-in-stock {
+    background-color: rgba(46, 204, 113, 0.15) !important;
+    color: #2ecc71 !important;
+    border: 1px solid rgba(46, 204, 113, 0.25);
+    padding: 0.35em 0.65em;
+    font-size: 0.75em;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+/* Visual Dashboard elements */
+.metric-card-icon {
+    font-size: 1.8rem;
+    background: var(--gradient-premium);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Catalog Filter side-panel */
+.filter-card {
+    background: rgba(20, 22, 32, 0.5) !important;
+    border: 1px solid rgba(255, 255, 255, 0.04) !important;
+    border-radius: var(--border-radius-md);
+    padding: 1.5rem;
+}
+
+/* Product Detail image frame */
+.product-image-container {
+    background-color: rgba(20, 22, 32, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: var(--border-radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.5);
+}
+
+.product-image-placeholder {
+    font-size: 5rem;
+    color: rgba(255, 255, 255, 0.05);
+}
+
+/* Cart item list elements */
+.cart-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    padding: 1.2rem 0;
+    transition: background 0.2s ease;
+}
+
+.cart-row:hover {
+    background: rgba(255, 255, 255, 0.01);
+}
+
+/* Keyframe animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
